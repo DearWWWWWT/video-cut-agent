@@ -1,0 +1,14 @@
+dotenv
+langchain>=1.0.0
+langchain-openai
+langchain-anthropic
+gradio
+opencv-python
+pillow
+librosa
+soundfile
+google-genai
+volcengine-python-sdk
+pillow-avif-plugin
+moviepy>=2.0.0
+imageio-ffmpeg

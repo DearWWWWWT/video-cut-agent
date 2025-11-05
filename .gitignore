@@ -1,0 +1,4 @@
+.env
+*.pyc
+video_synthesis_task/*
+response_data/*
