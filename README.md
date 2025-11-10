@@ -10,6 +10,7 @@
 
 ### 已实现核心功能
 - 📝 Prompt 解析：结合上下文与历史对话理解需求
+- 💬 多轮对话：保持历史记录，连续迭代需求
 - 🖼️ 多媒体上传：支持多文件（图片 / 视频 / 音频）路径传入
 - 🔍 媒体分析工具：
     - 图像基础信息（Pillow + EXIF）
@@ -18,16 +19,18 @@
     - 音频基础信息（ffprobe）
     - 音频节拍 / 拍点检测（librosa `beat_track` + onset）
 - 🤖 子 Agent 机制：批量媒体分析可通过子 Agent 汇总
-- 🎬 视频合成：`video_synthesis_tool` 基于结构化数据生成渲染 JSON 并调用外部渲染器
+- 🎬 视频合成：`video_synthesis_tool` 基于结构化数据生成渲染 JSON 并调用MoviePy渲染视频
 - 🔊 音频混合：Track / Shot 级多段音频 + 淡入淡出包络 + 最终 ffmpeg 合并
-- 🎨 媒体生成：集成 Gemini 图像生成（multi-part prompt），Doubao Seedream 图生图 / 多图融合 / 纯文本生成，Doubao Seedance 图片驱动动画视频生成（lite / pro）
-- 👁️ 流式过程可视化：Gradio 前端实时显示 Step 序列（agent.stream）
-- 💬 多轮对话：保持历史记录，连续迭代需求
-- ✅ 字段约束：大量枚举改为 `Literal[...]` 降低 LLM 误填风险
+- 🎨 媒体生成：Doubao Seedream 图生图 / 多图融合 / 纯文本生成，Doubao Seedance 图片驱动动画视频生成（lite / pro）
 
-### 正在迭代 / 预留能力
-- JSON 输出结构进一步严格校验
-- 媒体生成统一 JSON 输出与错误分级（status / error_code）
+
+### TODO / 正在迭代 / 预留能力 / 已知问题
+- 视频剪辑tool(video_synthesis_tool)入参的数据结构复杂度较高，模型调用一次成功率低。
+  - TODO：拆解视频剪辑tool从单步改为多步渐进式生成。
+  - TODO：视频剪辑单独拆一个子Agent后，最终合成前增加一步对视频剪辑JSON结构的校验和修复。
+- MoviePy结束渲染后偶发异常
+- 文字位置不居中，且在文字字号较大时，渲染可能出现不正常的裁切，在设置了文字大小自适应时仍会出现。
+  
 
 ### 用户界面特性
 - 多轮对话：历史与当前执行步骤同时展示
@@ -67,7 +70,7 @@ video-cut-agent/
 | 音频特征 | librosa + soundfile | 节拍 & onset 检测 |
 | 合成 | 外部渲染器 + ffmpeg | 视频渲染 + 音频混合 |
 | 数据结构 | dataclasses + Literal | 轻量约束，避免枚举误填 |
-| 媒体生成 | Gemini / Doubao Seedream / Seedance | 图生图 / 多图融合 / 图片驱动视频 |
+| 媒体生成 | Doubao Seedream / Seedance | 图生图 / 多图融合 / 图片驱动视频 |
 
 ## 开发计划
 
